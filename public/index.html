@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PayU Test Checkout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <h1>PayU Test</h1>
+  <button id="payBtn">Pay ₹99</button>
+  <script>
+    async function startPayU() {
+      try {
+        const res = await fetch('/api/payu/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            amount: 99,
+            productinfo: 'Test product',
+            firstname: 'Test',
+            email: 'test@example.com',
+            phone: '9999999999'
+          })
+        });
+        if (!res.ok) throw new Error('Failed to initiate PayU');
+        const data = await res.json(); // { redirectUrl }
+        location.href = data.redirectUrl;
+      } catch (err) {
+        alert(err.message || 'Something went wrong');
+      }
+    }
+    document.getElementById('payBtn').addEventListener('click', startPayU);
+  </script>
+</body>
+</html>
